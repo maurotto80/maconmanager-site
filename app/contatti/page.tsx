@@ -1,0 +1,5 @@
+import type { Metadata } from 'next';
+import FeaturePage from '@/components/FeaturePage';
+import { commercial } from '@/config/site';
+export const metadata:Metadata={title:'Contatti',description:'Contatta MaconService per informazioni su MaconManager.',alternates:{canonical:'https://www.maconmanager.com/contatti'}};
+export default function Page(){return <FeaturePage title="Parliamo del tuo progetto." subtitle="Organizzi un torneo, un campionato o un evento? Scopri come MaconManager può aiutarti." kicker="CONTATTI" path="/contatti"><section className="mm-section mm-features"><article className="mm-card"><h3>Email</h3><a href={`mailto:${commercial.email}`}>{commercial.email}</a></article><article className="mm-card"><h3>Telefono</h3><a href={`tel:${commercial.phone}`}>{commercial.phoneLabel}</a></article><article className="mm-card"><h3>WhatsApp</h3><a href={commercial.whatsapp}>Scrivici direttamente ↗</a></article></section><section className="mm-section mm-card"><h2>Scopri MaconManager dal vivo.</h2><a className="mm-button" href="/demo">Richiedi una demo →</a></section></FeaturePage>}

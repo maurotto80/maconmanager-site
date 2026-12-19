@@ -1,0 +1,4 @@
+import type { Metadata } from 'next';
+import LegalPage from '@/components/LegalPage';
+export const metadata:Metadata={title:'Cookie Policy',alternates:{canonical:'https://www.maconmanager.com/cookie-policy'}};
+export default function Page(){return <LegalPage title="Cookie Policy"><h2>Cookie e tecnologie analoghe</h2><p>Il sito commerciale è progettato senza strumenti di profilazione pubblicitaria o analytics. Eventuali cookie strettamente necessari al funzionamento e alla sicurezza non richiedono consenso preventivo.</p><h2>Servizi esterni</h2><p>I link a WhatsApp, agli store e alla piattaforma gestionale aprono servizi distinti. Le tecnologie utilizzate da tali servizi sono disciplinate dalle rispettive informative.</p><h2>Gestione delle preferenze</h2><p>Puoi gestire o cancellare i cookie dalle impostazioni del browser. Per informazioni sul trattamento dei dati consulta la <a href="/privacy">Privacy Policy</a>.</p></LegalPage>}

@@ -1,3 +1,4 @@
+import { commercial } from "@/config/site";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -13,10 +14,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://maconmanager.com"),
+  metadataBase: new URL("https://www.maconmanager.com"),
 
   title: {
-    default: "MaconManager | Gestione Tornei",
+    default: "MaconManager | Software per tornei e campionati",
     template: "%s | MaconManager",
   },
 
@@ -38,10 +39,10 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: "MaconManager | Gestione Tornei",
+    title: "MaconManager | Software per tornei e campionati",
     description:
       "Gestisci squadre, gironi, calendari, risultati e classifiche con MaconManager.",
-    url: "https://maconmanager.com",
+    url: "https://www.maconmanager.com",
     siteName: "MaconManager",
     locale: "it_IT",
     type: "website",
@@ -69,6 +70,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         {children}
+        <a className="mm-whatsapp" href={commercial.whatsapp} aria-label="Contattaci su WhatsApp">WhatsApp ↗</a>
       </body>
     </html>
   );

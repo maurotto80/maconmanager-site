@@ -1,0 +1,11 @@
+import Image from 'next/image';
+import CommercialFooter from './CommercialFooter';
+import Link from 'next/link';
+import type { ReactNode } from 'react';
+import SiteHeader from './SiteHeader';
+import ScrollReveal from './ScrollReveal';
+import { platformUrl } from '@/config/site';
+export const featureLinks = [ ['Funzionalità','/funzionalita'], ['Calendar Wizard','/calendar-wizard'], ['Gestione fasi','/gestione-fasi'], ['Tabelloni automatici','/tabelloni-automatici'] ] as const;
+const shotSizes: Record<string, [number, number]> = {'fields': [1118, 950], 'wizard': [1118, 848], 'standings': [1500, 288], 'public': [1500, 1125], 'phases': [1500, 724], 'setup': [1500, 842], 'format': [1186, 1200], 'bracket-public': [1072, 606]};
+export function ProductShot({id,title}:{id:string;title:string}){const [width,height] = shotSizes[id] ?? [1500,1000]; return <figure className="mm-product-frame"><div className="mm-product-bar"><span/><span/><span/><small>Interfaccia reale · MaconManager</small></div><Image src={`/images/screenshots/${id}.webp`} alt={title} width={width} height={height} unoptimized className="mm-product-image" style={{width: "100%", maxWidth: width, height: "auto", marginInline: "auto", display: "block"}}/><figcaption className="p-4 text-sm text-zinc-300">{title}</figcaption></figure>}
+export default function FeaturePage({title,subtitle,kicker,path,children}:{title:string;subtitle:string;kicker:string;path:string;children:ReactNode}){return <div className="mm-site"><SiteHeader/><ScrollReveal/><main className="mm-shell"><div className="pt-8 text-sm text-zinc-400"><Link href="/">Home</Link> / {kicker}</div><section className="mm-hero"><span className="mm-pill"><i/>{kicker}</span><h1>{title}</h1><p>{subtitle}</p><div className="mm-actions"><a className="mm-button" href={platformUrl}>Accedi alla piattaforma ↗</a><a className="mm-button secondary" href="#dettagli">Esplora la funzionalità</a></div></section><div id="dettagli">{children}</div><section className="mm-section mm-card mm-platform"><h2>Una piattaforma. Tutta la competizione.</h2><div className="mm-actions">{featureLinks.filter(([,url])=>url!==path).map(([name,url])=><Link className="mm-button secondary" key={url} href={url}>{name} ↗</Link>)}</div></section></main><CommercialFooter/></div>}

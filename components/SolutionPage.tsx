@@ -1,0 +1,7 @@
+import FeaturePage, { ProductShot } from './FeaturePage';
+import { solutions } from '@/config/solutions';
+import Link from 'next/link';
+export default function SolutionPage({path}:{path:string}) {
+ const s=solutions.find(x=>x.path===path)!;
+ return <FeaturePage title={s.title} subtitle={s.description} kicker={s.label.toUpperCase()} path={path}><section className="mm-section mm-bento"><article className="mm-card mm-wide"><h2>{s.label}</h2><p>{s.description}</p><div className="mt-6"><ProductShot id={s.image} title="Esempio della piattaforma MaconManager"/></div></article><article className="mm-card mm-red"><h3>{path==='/personalizzazione'?'Un progetto da definire insieme':'Tutta la competizione in un unico sistema'}</h3><p>{path==='/personalizzazione'?'Dominio e branding dedicati sono proposte progettuali da concordare, non opzioni automaticamente disponibili in ogni piano.':'Scopri le funzionalità che supportano il tuo lavoro.'}</p><Link className="mm-button secondary mt-5" href="/funzionalita">Esplora i moduli ↗</Link></article></section><section className="mm-section mm-features">{s.benefits.map(b=><article key={b.title} className="mm-card"><h3>{b.title}</h3><p>{b.text}</p></article>)}</section><section className="mm-section mm-card"><h2>Scopri le altre soluzioni</h2><div className="mm-actions">{solutions.filter(x=>x.path!==path).map(x=><Link key={x.path} className="mm-button secondary" href={x.path}>{x.label}</Link>)}</div></section></FeaturePage>;
+}

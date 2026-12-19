@@ -1,0 +1,3 @@
+import Image from 'next/image';
+import { platformUrl } from '@/config/site';
+export default function SiteHeader(){return <header className="mm-header"><a className="mm-brand" href="/"><Image src="/logo1.png" alt="" width={40} height={40}/><strong>Macon<span>Manager</span></strong></a><nav aria-label="Navigazione principale"><a href="/calendar-wizard">Calendar Wizard</a><a href="/gestione-fasi">Fasi</a><a href="/tabelloni-automatici">Tabelloni</a><a href="/funzionalita">Funzionalità</a><a href="/soluzioni">Soluzioni</a><a href="/app-mobile">App mobile</a><a href="/contatti">Contatti</a></nav><a href={platformUrl} className="mm-button">Accedi ↗</a></header>}
